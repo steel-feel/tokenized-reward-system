@@ -5,7 +5,7 @@ const STORAGE_KEY = 'phillip_rewards_state_v1'
 const DEFAULT_SYMBOL = 'PRT'
 const ERC20_DECIMALS = 18
 const ERC20_NAME = 'Philip Reward Token'
-const TOKEN_CONTRACT_ADDRESS = '0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512'
+const TOKEN_CONTRACT_ADDRESS = '0xDa88E74Fd589318065D02B3B6053D169e3d44477'
 
 
 // Sepolia Testnet Configuration

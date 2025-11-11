@@ -1,15 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { setCurrentAddress } from '../state/wallet.js'
 
-const SEPOLIA_CHAIN_ID = '0x7A69' // 11155111 in decimal
-const SEPOLIA_RPC_URL =  "http://localhost:8545" //'https://0xrpc.io/sep'
-const SEPOLIA_NETWORK_NAME = 'Ethereum Sepolia'
-
 export const SEPOLIA_PARAMS = {
-  chainId: '0x7a69', //'0xaa36a7', // 11155111
+  chainId: '0xaa36a7', // 11155111
   chainName: 'Sepolia',
   nativeCurrency: { name: 'Sepolia Ether', symbol: 'ETH', decimals: 18 },
-  rpcUrls: ['http://localhost:8545'],
+  rpcUrls: ['https://0xrpc.io/sep'],
   blockExplorerUrls: ['https://sepolia.etherscan.io'],
 }
 

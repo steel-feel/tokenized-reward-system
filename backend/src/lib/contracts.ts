@@ -1,12 +1,12 @@
 const prtToken = {
-    address : "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512", 
+    address : "0xcad81fF9D82038903962223E0Fff1c8d14ac3759", 
     abi: [
         ""
     ]
 }
 
 const prtReward = {
-    address : "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0", 
+    address : "0xDa88E74Fd589318065D02B3B6053D169e3d44477", 
     abi: [
         "function rewardUser(address user, uint amount)"
     ]

@@ -2,11 +2,11 @@ import { network } from "hardhat";
 import PRTRewardModule from "../ignition/modules/PRTReward.js";
 
 const { ethers , ignition} = await network.connect({
-  network: "local"
+  network: "sepolia"
 });
 
 const { prtReward, prtToken } = await ignition.deploy( PRTRewardModule , {
-  
+  displayUi : true
 })
 
 
