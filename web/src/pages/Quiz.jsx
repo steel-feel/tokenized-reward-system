@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
-import { getCurrentAddress, hasCompletedQuiz, markQuizCompleted, getSymbol } from '../state/wallet.js'
+import { getCurrentAddress, hasCompletedQuiz, markQuizCompleted, getSymbol, getProvider } from '../state/wallet.js'
+import ky from 'ky'
 
 const QUESTIONS = [
   {
@@ -79,6 +80,7 @@ export default function Quiz() {
   // Load wallet on mount
   useEffect(() => {
     loadWalletState()
+   
   }, [])
 
   const loadWalletState = () => {
@@ -116,6 +118,28 @@ export default function Quiz() {
     }
   }
 
+  const submitClaimReward = async () => {
+
+    const provider = getProvider()
+    const signer = await provider.getSigner()
+
+    const message = `User ${signer.address} claiming rewards`
+
+    const signature = await signer.signMessage(message);
+
+    const response = await ky.post('http://localhost:3000/api/claim-reward', {
+      json: {
+        signature,
+        userAddress: signer.address
+      }
+    })
+
+    const data = await response.json();
+
+    console.log(`tx hash ${data.hash}`);
+
+  }
+
   const handleSubmitQuiz = async () => {
     setErrorMsg('')
 
@@ -141,11 +165,14 @@ export default function Quiz() {
 
       // Mark quiz as completed
       if (correctCount == 5) {
-        markQuizCompleted(walletAddress, reward)
-        setHasAlreadyCompleted(true)
+        //make backend call
+         await submitClaimReward()
+
+         markQuizCompleted(walletAddress, reward)
+         setHasAlreadyCompleted(true)
       }
       setIsSubmitted(true)
-      
+
 
       // Dispatch event for balance update
       window.dispatchEvent(new StorageEvent('storage'))

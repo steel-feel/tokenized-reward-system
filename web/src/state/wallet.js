@@ -80,7 +80,7 @@ function saveState(state) {
 }
 
 // Get ethers provider for Sepolia
-function getProvider() {
+export function getProvider() {
   try {
     if (window.ethereum) {
       return new ethers.BrowserProvider(window.ethereum)
@@ -97,6 +97,7 @@ function getProvider() {
 function getTokenContract(provider) {
   if (!provider) {
     provider = getProvider()
+    
   }
   if (!provider) {
     throw new Error('Provider not available')

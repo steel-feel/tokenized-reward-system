@@ -146,7 +146,7 @@ export default function Dashboard() {
                 <div className="h-px bg-dark-border"></div>
                 <div className="flex justify-between items-center">
                   <span className="text-slate-400">Network</span>
-                  <span className="font-semibold">MetaMask</span>
+                  <span className="font-semibold">Sepolia</span>
                 </div>
               </div>
             </div>
