@@ -20,14 +20,14 @@ This example project includes:
 To run all the tests in the project, execute the following command:
 
 ```shell
-npx hardhat test
+bunx hardhat test
 ```
 
 You can also selectively run the Solidity or `mocha` tests:
 
 ```shell
-npx hardhat test solidity
-npx hardhat test mocha
+bunx hardhat test solidity
+bunx hardhat test mocha
 ```
 
 ### Make a deployment to Sepolia
@@ -37,7 +37,7 @@ This project includes an example Ignition module to deploy the contract. You can
 To run the deployment to a local chain:
 
 ```shell
-npx hardhat ignition deploy ignition/modules/Counter.ts
+bunx hardhat ignition deploy ignition/modules/PRTReward.ts
 ```
 
 To run the deployment to Sepolia, you need an account with funds to send the transaction. The provided Hardhat configuration includes a Configuration Variable called `SEPOLIA_PRIVATE_KEY`, which you can use to set the private key of the account you want to use.

@@ -28,6 +28,14 @@ export default defineConfig({
       type: "edr-simulated",
       chainType: "op",
     },
+
+    local: {
+      type: "http",
+      chainType : "l1",
+      accounts: [configVariable("LOCAL_HARDHAT_PRIVATE_KEY")],
+      url : "http://localhost:8545"
+    },
+
     sepolia: {
       type: "http",
       chainType: "l1",
