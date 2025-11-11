@@ -1,22 +1,28 @@
 import { network } from "hardhat";
+import PRTRewardModule from "../ignition/modules/PRTReward.js";
 
-const { ethers } = await network.connect({
-  network: "hardhatOp",
-  chainType: "op",
+const { ethers , ignition} = await network.connect({
+  network: "local"
 });
 
-console.log("Sending transaction using the OP chain type");
+const { prtReward, prtToken } = await ignition.deploy( PRTRewardModule , {
+  
+})
+
+
+console.log("Sending transaction using the Local Hardhat chain type");
+
+console.log(`PRTReward : ${await prtReward.getAddress()} 
+              PRTToken : ${await prtToken.getAddress()}`);
 
 const [sender] = await ethers.getSigners();
 
-console.log("Sending 1 wei from", sender.address, "to itself");
-
-console.log("Sending L2 transaction");
-const tx = await sender.sendTransaction({
-  to: sender.address,
-  value: 1n,
-});
+const tx = await prtToken.approve(await prtReward.getAddress(), ethers.MaxUint256);
 
 await tx.wait();
 
-console.log("Transaction sent successfully");
+const balance = await prtToken.balanceOf(sender.address);
+console.log(`Admin Balance : ${balance} `);
+
+
+console.log("Transaction sent successfully" , tx.hash);
