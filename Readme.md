@@ -115,3 +115,22 @@ At dashbpard screen user can transfer PRT via a quick widget.
 
 ![dashboard](docs/assets/7.jpg)
 
+## System Design 
+
+I have created 2 contracts
+
+### PRTToken.sol : 
+Token contract using openzeplin standards ERC implentaions.
+
+### PRTRewards.sol: 
+This contract is specifically for rewards claim, it tracks how many user have already claimed using internal mapping variable. it is not included in erc20 contract because of functionality differences. claim should be govern by separate contract which can later be modified (if required and using upgradeable pattern such as UUPS or transparent). 
+
+Ownable library is used to restrict unauthorised user other than admin to execute rewards function.
+
+### Claim signature
+The signature collected after completed is sent to the backend server along with address to verify the user eoa account via ECDSA signature verification.
+
+## Future Imporvement suggestions
+We can add trustless withdraw by using ZK, we can generate the proof of quiz completion on user browser will specific circuits, this proof can then be sent to zkVerify service to update the proof claim on sepolia. After confirmation of proof availabity on sepolia, we can prompt user to execute the transaction to claim the rewards. We however need to lock tokens in contracts for that. This is better model since it follows pull model instead of push.
+
+
