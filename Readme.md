@@ -84,7 +84,7 @@ User first will land on this screen where there will be option to connect wallet
 ![landing screen](docs/assets/1.jpg)
 
 ### 2. Dashboard
-After the connection wallet user will be redirected to the home screen which will be show PRT balance, and quick transfer widget
+After the wallet connection user will be redirected to the home screen which will be show PRT balance, and quick transfer widget
 
 ![dashboard](docs/assets/2.jpg)
 
@@ -101,7 +101,7 @@ User need to answer 5 simple quiz on DeFi to claim rewards.
 
 
 ### 5. Rewards Claim
-After successfully compleleting quiz, user will be need to sign the transaction to claim the rewards. the signature will be sent to backend to claim the rewards.
+After successfully compleleting quiz, user will need to sign the transaction to claim the rewards. The signature will be sent to backend to claim the rewards.
 
 ![dashboard](docs/assets/6.jpg)
 
@@ -120,7 +120,7 @@ At dashbpard screen user can transfer PRT via a quick widget.
 I have created 2 contracts
 
 ### PRTToken.sol : 
-Token contract using openzeplin standards ERC implentaions.
+Token contract using openzeplin standards ERC implentations.
 
 ### PRTRewards.sol: 
 This contract is specifically for rewards claim, it tracks how many user have already claimed using internal mapping variable. it is not included in erc20 contract because of functionality differences. claim should be govern by separate contract which can later be modified (if required and using upgradeable pattern such as UUPS or transparent). 
@@ -130,7 +130,7 @@ Ownable library is used to restrict unauthorised user other than admin to execut
 ### Claim signature
 The signature collected after completed is sent to the backend server along with address to verify the user eoa account via ECDSA signature verification.
 
-## Future Imporvement suggestions
-We can add trustless withdraw by using ZK, we can generate the proof of quiz completion on user browser will specific circuits, this proof can then be sent to zkVerify service to update the proof claim on sepolia. After confirmation of proof availabity on sepolia, we can prompt user to execute the transaction to claim the rewards. We however need to lock tokens in contracts for that. This is better model since it follows pull model instead of push.
+## Future Improvement suggestions
+We can add trustless withdraw by using ZK, we can generate the proof of quiz completion on user browser with circuits, this proof can then be sent to zkVerify service to update the proof claim on sepolia. After confirmation of proof availabity on sepolia, we can prompt user to execute the transaction to claim the rewards. However need to lock tokens in contracts. This is better approach since it follows pull instead of push model.
 
 
