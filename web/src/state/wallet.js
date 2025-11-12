@@ -5,7 +5,7 @@ const STORAGE_KEY = 'phillip_rewards_state_v1'
 const DEFAULT_SYMBOL = 'PRT'
 const ERC20_DECIMALS = 18
 const ERC20_NAME = 'Philip Reward Token'
-const TOKEN_CONTRACT_ADDRESS = '0xDa88E74Fd589318065D02B3B6053D169e3d44477'
+const TOKEN_CONTRACT_ADDRESS = '0xcad81fF9D82038903962223E0Fff1c8d14ac3759'
 
 
 // Sepolia Testnet Configuration
@@ -19,7 +19,30 @@ const ERC20_ABI = [
     outputs: [{ name: 'balance', type: 'uint256' }],
     type: 'function'
   },
-  "function transfer(address to, uint amount)",
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "to",
+        "type": "address"
+      },
+      {
+        "internalType": "uint256",
+        "name": "value",
+        "type": "uint256"
+      }
+    ],
+    "name": "transfer",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
   {
     constant: true,
     inputs: [],
@@ -609,7 +632,7 @@ export async function transferERC20(fromAddress, toAddress, amount) {
 
     return {
       success: true,
-      txHash: receipt.hash,
+      txHash: tx.hash,
       blockNumber: receipt.blockNumber,
       from: signerAddress,
       to: toAddress,
