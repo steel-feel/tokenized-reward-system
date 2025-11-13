@@ -2,8 +2,8 @@ import { getIcapAddress,verifyMessage,JsonRpcProvider ,Contract} from "ethers";
 import contracts from "./contracts";
 import { Wallet } from "ethers";
  
-const provider = new JsonRpcProvider( Bun.env.RPC_URL?? "https://0xrpc.io/sep");
-const adminWallet = new Wallet(Bun.env.PRIVATE_KEY ?? "",provider)
+const provider = new JsonRpcProvider( process.env.RPC_URL?? "https://0xrpc.io/sep");
+const adminWallet = new Wallet(process.env.PRIVATE_KEY ?? "",provider)
 
 export function verifySignedMessage(userAddress: string, signature: string) : boolean {
     

@@ -1,4 +1,6 @@
+import 'dotenv/config'
 import { claimReward } from "./controllers";
+import { serve } from '@hono/node-server'
 import { Hono } from 'hono'
 import { logger } from 'hono/logger'
 import { cors } from 'hono/cors';
@@ -7,8 +9,8 @@ import { secureHeaders } from 'hono/secure-headers'
 import { zValidator } from '@hono/zod-validator';
 import { ClaimRewardBodySchema } from "./types";
 
-const PORT = Bun.env.PORT
-const HOST = Bun.env.HOST
+const PORT = parseInt(process.env.PORT || "3000")
+const HOST = process.env.HOST
 
 const app = new Hono()
 app.use(logger())
@@ -27,7 +29,7 @@ app.post('/api/claim-reward', zValidator('json', ClaimRewardBodySchema, (result,
     }
   }), claimReward )
 
-export default { 
+serve({ 
   port: PORT, 
   fetch: app.fetch, 
-} 
+} )
