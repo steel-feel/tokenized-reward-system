@@ -16,13 +16,12 @@ ERC20 token contract
 
 ## Setup
 
-### 1. Deploy contracts
+### Prequesite 
 
-#### Prequesite 
-
+#### Deploy contracts
 - Install dependencies
 ```shell
-cd contracts && bun install
+cd packages/contracts && bun install
 ```
 
 - Set Enviroment variables
@@ -38,13 +37,14 @@ SEPOLIA_PRIVATE_KEY = <Ethereum account private key>
 bunx hardhat run scripts/send-op-tx.ts
 ```
 
-### 2. Backend server
+## Run Server
+This package uses `turborepo` to simplify project management
 
 #### Prequesite 
 
 - Install dependencies
 ```shell
-cd backend && bun install
+pnpm install
 ```
 
 - Set Enviroment variables
@@ -54,23 +54,10 @@ PRIVATE_KEY=<Ethereum account private key>
 RPC_URL=<Ethereum sepolia rpc url>
 ```
 
-#### Run server
+### Run server in dev mode
 
 ```shell
-bun run dev
-```
-
-### 2. Frontend
-
-- Install dependencies
-```shell
-cd web && bun install
-```
-
-#### Host front end
-
-```shell
-bun run dev
+pnpm run dev
 ```
 
 ## Usage Flow
